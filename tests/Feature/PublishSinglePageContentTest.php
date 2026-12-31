@@ -67,4 +67,17 @@ final class PublishSinglePageContentTest extends TestCase
         $this->assertSame(0, Experience::query()->count());
         $this->assertSame([], Storage::disk('local')->allFiles());
     }
+
+    #[Test]
+    public function the_headline_number_is_updated_where_it_was_already_stored(): void
+    {
+        Setting::create(['group' => 'home', 'key' => 'progress_number', 'value' => '22']);
+        Setting::create(['group' => 'home', 'key' => 'hero_lead_ar', 'value' => 'نص من لوحة التحكم']);
+
+        (require database_path('migrations/2026_12_31_000003_show_years_of_experience.php'))->up();
+
+        $this->assertSame('3', setting('home.progress_number'));
+        $this->assertSame('نص من لوحة التحكم', setting('home.hero_lead_ar'));
+        $this->assertSame(2, Setting::query()->count());
+    }
 }
