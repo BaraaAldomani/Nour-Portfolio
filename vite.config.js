@@ -11,15 +11,9 @@ export default defineConfig({
             // Fonts are downloaded and self-hosted at build time, so the running
             // site never reaches out to a third-party CDN.
             fonts: [
-                // Display. Fraunces carries the Latin side -- a warm,
-                // high-character serif that reads like a fine-dining menu at
-                // large sizes. El Messiri is its Arabic counterpart: tall,
-                // elegant, far more presence than a bookish naskh face.
-                bunny('Fraunces', { weights: [300, 400, 500, 600, 700] }),
-                bunny('El Messiri', { weights: [400, 500, 600, 700] }),
-                // Body.
-                bunny('Figtree', { weights: [400, 500, 600] }),
-                bunny('Tajawal', { weights: [400, 500, 700] }),
+                // One family for both scripts, headings and body alike. The plugin
+                // fetches Latin only unless told otherwise.
+                bunny('Readex Pro', { weights: [400, 600, 700], subsets: ['arabic', 'latin'] }),
             ],
         }),
         tailwindcss(),

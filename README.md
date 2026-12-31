@@ -1,6 +1,6 @@
-# Nour Aldeen Aldomani — Executive Chef
+# Nour Aldeen Aldomani — Head Chef
 
-A bilingual (Arabic / English) portfolio site for a Riyadh-based executive chef.
+A bilingual (Arabic / English) site for a Riyadh-based head chef.
 Arabic is the default language and RTL is a first-class layout, not a mirror of
 the English one.
 
@@ -83,72 +83,31 @@ save and delete, which is why a dashboard edit is live on the very next request.
 
 ---
 
-## The design system
+## The page
 
-`resources/css/tokens.css` defines **exactly three** editable brand colours:
+The public site is one page per language (`resources/views/pages/home.blade.php`):
+hero, experience, skills, education, contact. The URLs of the previous site
+(`/about`, `/portfolio`, `/experience`, `/services`, `/contact`) redirect to the
+section that replaced them. **No dishes are shown anywhere on it**, by request;
+dishes, services, metrics, method steps and the colour theme keep their data and
+admin screens but are off the dashboard menu.
 
-| Token | Default | Role |
-| --- | --- | --- |
-| `--brand-primary` | `#C8A24C` | Gold — links, buttons, the plate ring |
-| `--brand-secondary` | `#0F0E0C` | Near-black — page background and ink |
-| `--brand-accent` | `#E8DCC8` | Cream — body text on dark, light sections |
+- **Experience** — each responsibility is typed in the dashboard as
+  `Team: leads and trains the kitchen team`. The part before the colon becomes
+  the label.
+- **Skills** — only skills with a description are published.
+- **CVs** — `public/cv/`, listed in `config/site.php`.
+- **Styles** — `resources/css/app.css`, plain CSS with logical properties only, so
+  the same rules serve both directions.
+- **Steam** — `resources/js/app.js`, a small WebGL2 fluid simulation. Everything it
+  hides is scoped to `html.fx`; without WebGL2, on slow devices, or with reduced
+  motion, the page is still and fully visible.
 
-Every other colour on the site — full ramps, surfaces, text, borders, glass
-tints, glows — is derived from those three with `color-mix(in oklab, …)`. The
-dashboard injects an inline `<style>:root{…}</style>` **after** `@vite`, so
-changing a colour there re-themes the entire site on the next request with no
-rebuild.
+### Content that ships with a deploy
 
-`app.css` maps the tokens to Tailwind utilities with `@theme inline` and wipes
-the stock palette (`--color-*: initial`), so `bg-red-500` and friends do not
-exist. **Blade contains no raw hex values** — only semantic utilities like
-`bg-surface`, `text-ink`, `text-muted`, `border-line`, `bg-primary`.
-
-### Light and dark registers
-
-The site is dark by default. Adding `surface-light` to a section re-points the
-same semantic tokens at the cream palette; nothing inside the section needs to
-know it changed.
-
-### Contrast
-
-Every text and control pair was measured in-browser, not eyeballed. All pass
-WCAG AA:
-
-| Pair | Dark | Light | Minimum |
-| --- | --- | --- | --- |
-| `ink` on `surface` | 14.24 | 16.47 | 4.5 |
-| `muted` on `surface` | 5.28 | 8.56 | 4.5 |
-| `faint` on `surface` | 4.54 | 4.90 | 4.5 |
-| `primary` on `surface` | 8.02 | 6.68 | 4.5 |
-| `on-primary` on `primary` | 8.02 | 6.57 | 4.5 |
-| `control-line` on `surface` | 3.25 | 3.83 | 3.0 |
-
-Note the separate `--color-control-line`. The decorative hairlines are far too
-faint to serve as the visible boundary of an input or a button, which WCAG 1.4.11
-holds to 3:1. Interactive borders use `control-line`; `line` is for dividers
-only.
-
-On a light surface the raw gold is only ~2.3:1 and **must never carry text** —
-`--color-primary` is darkened in the light register for exactly this reason.
-
-### RTL
-
-Use CSS logical properties (`inset-inline-start`, `ms-*`, `text-start`) — never
-`left` / `right`. The one deliberate exception is `.center-abs` / `.center-abs-top`
-in `app.css`, and the comment there explains why: centring is symmetric, and the
-obvious logical alternative (`inset: 0` plus `margin: auto`) silently mirrors
-between languages when the element is larger than its container.
-
-### Motion
-
-One small vanilla JS file: scroll reveals with stagger, count-up statistics, the
-mobile nav, and the rotating plate rings. Hidden states are scoped to `html.js`,
-so content is fully visible without JavaScript and to crawlers.
-`prefers-reduced-motion: reduce` disables all decorative animation in both CSS
-and JS — content appears instantly rather than merely animating faster.
-
----
+Deploys never run seeders. When a release has to change live wording it does so in
+a migration (see `2026_12_31_000002_publish_single_page_content.php`), which first
+writes the old rows to `storage/app/private/content-backups/`.
 
 ## Testing
 

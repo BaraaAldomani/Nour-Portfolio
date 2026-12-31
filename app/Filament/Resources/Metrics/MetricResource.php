@@ -21,6 +21,9 @@ class MetricResource extends Resource
 {
     protected static ?string $model = Metric::class;
 
+    // Nothing on the public page reads this any more. The data is kept, off the menu.
+    protected static bool $shouldRegisterNavigation = false;
+
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedChartBar;
 
     protected static string|UnitEnum|null $navigationGroup = 'Content';

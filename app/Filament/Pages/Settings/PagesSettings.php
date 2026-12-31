@@ -17,6 +17,9 @@ use UnitEnum;
  */
 class PagesSettings extends SettingsPage
 {
+    // Nothing on the public page reads this any more. The data is kept, off the menu.
+    protected static bool $shouldRegisterNavigation = false;
+
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedDocumentText;
 
     protected static string|UnitEnum|null $navigationGroup = 'Settings';

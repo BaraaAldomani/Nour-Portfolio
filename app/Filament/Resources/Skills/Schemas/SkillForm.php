@@ -25,17 +25,20 @@ class SkillForm
                             ->label('Category')
                             ->required()
                             ->options(SkillCategory::class)
-                            ->helperText('Skills are grouped by category on the about page.'),
+                            ->helperText('For sorting in the dashboard only.'),
 
                         Select::make('level')
                             ->label('Level')
                             ->required()
                             ->options([1 => '1', 2 => '2', 3 => '3', 4 => '4', 5 => '5'])
                             ->default(4)
-                            ->helperText('Drawn as a five-segment meter.'),
+                            ->helperText('For the dashboard only; not shown on the site.'),
                     ]),
 
                 BilingualFields::text('name', 'Name'),
+                BilingualFields::textarea('description', 'What he does', rows: 2)
+                    ->description('Leave both empty to keep the skill off the public page.'),
+                BilingualFields::text('applied', 'Where he applied it', required: false),
             ]);
     }
 }

@@ -1,6 +1,5 @@
 @php
     use App\Support\PageMeta;
-    use App\Support\SettingsDefaults;
 
     $locale     = app()->getLocale();
     $config     = config("locales.supported.{$locale}", []);
@@ -8,11 +7,6 @@
     $alternates = PageMeta::alternates();
 
     $meta = $meta ?? PageMeta::for('home');
-
-    // Fallbacks come from SettingsDefaults rather than being written out here,
-    // so this template holds no colour of its own and there is exactly one
-    // place the shipped brand palette is defined.
-    $theme = SettingsDefaults::theme();
 @endphp
 
 <!DOCTYPE html>
@@ -44,32 +38,26 @@
     <meta name="twitter:description" content="{{ $meta->description }}">
     <meta name="twitter:image" content="{{ $meta->image }}">
 
-    <meta name="theme-color" content="{{ setting('theme.brand_secondary', $theme['brand_secondary']) }}">
+    <meta name="theme-color" content="{{ config('site.theme_color') }}">
 
     <link rel="icon" href="{{ asset('favicon.svg') }}" type="image/svg+xml">
 
-    {{--
-    | Emits the @font-face rules and preload links for the four self-hosted
-    | families built by the Vite fonts plugin. Without this the CSS still asks
-    | for Amiri and Cormorant, but nothing ever defines them, so the whole site
-    | silently falls back to the system serif and sans.
-    --}}
+    {{-- Self-hosted @font-face rules and preload links from the Vite fonts plugin. --}}
     @fonts
 
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
-
     {{--
-    | The three brand colours from the dashboard, injected AFTER @vite so they
-    | win over the defaults in tokens.css. Every other colour on the site is a
-    | live color-mix() of these, so this one block re-themes everything.
+    | html.fx is what allows app.css to hide text until it "condenses". It is set
+    | before first paint so nothing flashes, and taken back if the script that
+    | reveals the text has not loaded within four seconds.
     --}}
-    <style>
-        :root {
-            --brand-primary: {{ setting('theme.brand_primary', $theme['brand_primary']) }};
-            --brand-secondary: {{ setting('theme.brand_secondary', $theme['brand_secondary']) }};
-            --brand-accent: {{ setting('theme.brand_accent', $theme['brand_accent']) }};
+    <script>
+        if (window.WebGL2RenderingContext && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            document.documentElement.classList.add('fx');
+            setTimeout(function () { window.STEAM_READY || document.documentElement.classList.remove('fx'); }, 4000);
         }
-    </style>
+    </script>
+
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
 
     {{-- JSON-LD: a Person, which is what this site actually describes.
          Built in PHP rather than with @json -- the directive's argument parser
@@ -93,29 +81,12 @@
             'knowsLanguage' => ['ar', 'en'],
             // One URL per line in the dashboard.
             'sameAs' => setting_list('seo.same_as'),
-        ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+        ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG);
     @endphp
     <script type="application/ld+json">{!! $jsonLd !!}</script>
 </head>
-<body class="min-h-screen bg-surface text-ink antialiased">
-    <a
-        href="#main"
-        class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:z-100 focus:rounded-full
-               focus:bg-primary focus:px-5 focus:py-2.5 focus:text-sm focus:text-on-primary"
-        style="inset-inline-start: 1rem;"
-    >
-        {{ __('nav.skip') }}
-    </a>
-
-    {{-- Reading-progress hairline; driven by JS, invisible without it. --}}
-    <div class="progress-rail" data-progress aria-hidden="true"></div>
-
-    <x-site-header />
-
-    <main id="main">
-        {{ $slot }}
-    </main>
-
-    <x-site-footer />
+<body>
+    <a class="skip" href="#main">{{ __('nav.skip') }}</a>
+    {{ $slot }}
 </body>
 </html>

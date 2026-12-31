@@ -21,12 +21,7 @@ final class SitemapController extends Controller
      * @var array<string, string>
      */
     private const ROUTES = [
-        'home'       => '1.0',
-        'portfolio'  => '0.9',
-        'about'      => '0.8',
-        'experience' => '0.8',
-        'services'   => '0.8',
-        'contact'    => '0.7',
+        'home' => '1.0',
     ];
 
     public function index(): Response

@@ -8,44 +8,87 @@ use App\Enums\SkillCategory;
 use App\Models\Skill;
 use Illuminate\Database\Seeder;
 
+/**
+ * What he does, in the words of the approved CV, and where he did it. Only skills
+ * with a description are published (see SiteContent::describedSkills()).
+ */
 final class SkillSeeder extends Seeder
 {
     public function run(): void
     {
         $skills = [
-            // Kitchen craft
-            ['hot-kitchen',       'المطبخ الساخن',            'Hot kitchen',                 SkillCategory::Culinary,   5],
-            ['cold-kitchen',      'المطبخ البارد والمقبّلات',  'Cold kitchen & garde manger', SkillCategory::Culinary,   5],
-            ['pastry',            'الحلويات والمعجّنات',       'Pastry & baking',             SkillCategory::Culinary,   4],
-            ['plating',           'التقديم والتنسيق',          'Plating & presentation',      SkillCategory::Culinary,   5],
-            ['recipes',           'توحيد الوصفات',            'Recipe standardisation',      SkillCategory::Culinary,   4],
-
-            // Leadership
-            ['leadership',        'قيادة فريق المطبخ',         'Kitchen leadership',          SkillCategory::Management, 5],
-            ['training',          'تدريب الموظفين',            'Staff training',              SkillCategory::Management, 4],
-            ['scheduling',        'جداول العمل والحضور',       'Scheduling & attendance',     SkillCategory::Management, 4],
-            ['inventory',         'المخزون والطلبات',          'Inventory & ordering',        SkillCategory::Management, 4],
-
-            // Food safety
-            ['haccp',             'نظام HACCP',               'HACCP',                       SkillCategory::Safety,     5],
-            ['gmp',               'ممارسات التصنيع الجيّدة GMP', 'GMP',                       SkillCategory::Safety,     5],
-            ['hygiene',           'النظافة الشخصية والمطبخ',   'Personal & kitchen hygiene',  SkillCategory::Safety,     5],
-
-            // Cost & menu
-            ['menu-engineering',  'هندسة القوائم',             'Menu engineering',            SkillCategory::Business,   4],
-            ['food-cost',         'تكلفة الطعام والهدر',       'Food cost & waste control',   SkillCategory::Business,   4],
+            [
+                'key'            => 'menu-engineering',
+                'category'       => SkillCategory::Business,
+                'level'          => 5,
+                'name_ar'        => 'تطوير قوائم الطعام',
+                'name_en'        => 'Menu development',
+                'description_ar' => 'يطوّر أصناف القائمة ويحافظ على ثبات جودة الطعام.',
+                'description_en' => 'Develops menu items and keeps food quality consistent.',
+                'applied_ar'     => 'طبّقها في مضياف',
+                'applied_en'     => 'Applied at Medhyaf',
+            ],
+            [
+                'key'            => 'food-cost',
+                'category'       => SkillCategory::Business,
+                'level'          => 5,
+                'name_ar'        => 'ضبط تكلفة الطعام',
+                'name_en'        => 'Food cost control',
+                'description_ar' => 'يضبط تكلفة الطعام ويقلّل الهدر.',
+                'description_en' => 'Controls food cost and reduces waste.',
+                'applied_ar'     => 'طبّقها في مضياف',
+                'applied_en'     => 'Applied at Medhyaf',
+            ],
+            [
+                'key'            => 'inventory',
+                'category'       => SkillCategory::Management,
+                'level'          => 5,
+                'name_ar'        => 'المخزون والطلبيات',
+                'name_en'        => 'Inventory and ordering',
+                'description_ar' => 'يتابع المخزون ويطلب المستلزمات.',
+                'description_en' => 'Monitors inventory and orders supplies.',
+                'applied_ar'     => 'طبّقها في مضياف',
+                'applied_en'     => 'Applied at Medhyaf',
+            ],
+            [
+                'key'            => 'leadership',
+                'category'       => SkillCategory::Management,
+                'level'          => 5,
+                'name_ar'        => 'قيادة الفريق وتدريبه',
+                'name_en'        => 'Team leadership and training',
+                'description_ar' => 'يوزّع المهام اليومية، ويعدّ جداول العمل، ويدرّب الموظفين الجدد.',
+                'description_en' => 'Assigns daily tasks, prepares work schedules and trains new employees.',
+                'applied_ar'     => 'طبّقها في مضياف ولوسين',
+                'applied_en'     => 'Applied at Medhyaf and Lusin',
+            ],
+            [
+                'key'            => 'quality',
+                'category'       => SkillCategory::Culinary,
+                'level'          => 5,
+                'name_ar'        => 'مراقبة الجودة',
+                'name_en'        => 'Quality control',
+                'description_ar' => 'يتابع التحضير وفق الوصفات المعتمدة، ويتحقق من المذاق والتقديم وأوقات التحضير.',
+                'description_en' => 'Follows preparation to approved recipes, checking taste, presentation and timing.',
+                'applied_ar'     => 'طبّقها في لوسين',
+                'applied_en'     => 'Applied at Lusin',
+            ],
+            [
+                'key'            => 'food-safety',
+                'category'       => SkillCategory::Safety,
+                'level'          => 5,
+                'name_ar'        => 'سلامة الغذاء',
+                'name_en'        => 'Food safety',
+                'description_ar' => 'معرفة متقدمة بنظامي HACCP وGMP، وتطبيق للمعايير الصحية في مطبخ فندقي.',
+                'description_en' => 'Advanced knowledge of HACCP and GMP, and health standards applied in a hotel kitchen.',
+                'applied_ar'     => 'طبّق المعايير الصحية في شيراتون',
+                'applied_en'     => 'Health standards applied at Sheraton',
+            ],
         ];
 
-        foreach ($skills as $index => [$key, $nameAr, $nameEn, $category, $level]) {
+        foreach ($skills as $index => $skill) {
             Skill::query()->updateOrCreate(
-                ['key' => $key],
-                [
-                    'name_ar'    => $nameAr,
-                    'name_en'    => $nameEn,
-                    'category'   => $category,
-                    'level'      => $level,
-                    'sort_order' => $index + 1,
-                ],
+                ['key' => $skill['key']],
+                [...$skill, 'sort_order' => $index + 1],
             );
         }
     }

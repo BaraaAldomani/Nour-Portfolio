@@ -8,9 +8,13 @@ use App\Filament\Pages\Settings\ThemeSettings;
 use App\Filament\Resources\Dishes\Pages\CreateDish;
 use App\Filament\Resources\Dishes\Pages\EditDish;
 use App\Filament\Resources\Dishes\Pages\ListDishes;
+use App\Filament\Resources\Experiences\Pages\EditExperience;
+use App\Filament\Resources\Skills\Pages\EditSkill;
 use App\Models\ContactMessage;
 use App\Models\Dish;
+use App\Models\Experience;
 use App\Models\Setting;
+use App\Models\Skill;
 use App\Models\User;
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -108,10 +112,6 @@ final class AdminPanelTest extends TestCase
         $this->assertSame('Test Dish', $dish->title_en);
         $this->assertSame('طبق اختبار', $dish->title_ar);
 
-        // --- Read: it reaches the public site immediately, in both languages ---
-        $this->get(route('portfolio', ['locale' => 'en']))->assertSee('Test Dish');
-        $this->get(route('portfolio', ['locale' => 'ar']))->assertSee('طبق اختبار');
-
         // --- Update ---
         Livewire::test(EditDish::class, ['record' => $dish->getKey()])
             ->fillForm(['title_en' => 'Renamed Dish'])
@@ -119,44 +119,45 @@ final class AdminPanelTest extends TestCase
             ->assertHasNoFormErrors();
 
         $this->assertSame('Renamed Dish', $dish->refresh()->title_en);
-        $this->get(route('portfolio', ['locale' => 'en']))
-            ->assertSee('Renamed Dish')
-            ->assertDontSee('Test Dish');
 
         // --- Delete ---
         Livewire::test(ListDishes::class)
             ->callTableAction('delete', $dish->getKey());
 
         $this->assertDatabaseMissing('dishes', ['key' => 'test-dish']);
-        $this->get(route('portfolio', ['locale' => 'en']))->assertDontSee('Renamed Dish');
     }
 
     #[Test]
-    public function changing_the_theme_colours_retheme_the_public_site(): void
+    public function editing_a_workplace_reaches_the_public_site(): void
     {
         $this->actingAs($this->admin);
 
-        // The shipped gold is present before the change.
-        $this->get(route('home', ['locale' => 'ar']))->assertSee('--brand-primary: #C8A24C', false);
+        $job = Experience::query()->where('key', 'medhyaf')->firstOrFail();
 
-        Livewire::test(ThemeSettings::class)
-            ->fillForm([
-                'brand_primary'   => '#3B82F6',
-                'brand_secondary' => '#0A0A0A',
-                'brand_accent'    => '#F5F5F5',
-            ])
-            ->call('save');
+        Livewire::test(EditExperience::class, ['record' => $job->getKey()])
+            ->fillForm(['role_en' => 'Executive Chef', 'highlights_en' => ['Menu: Builds the seasonal menu']])
+            ->call('save')
+            ->assertHasNoFormErrors();
 
-        $this->assertDatabaseHas('settings', [
-            'group' => 'theme',
-            'key'   => 'brand_primary',
-        ]);
+        $this->get(route('home', ['locale' => 'en']))
+            ->assertSeeText('Executive Chef')
+            ->assertSee('<dt>Menu</dt><dd>Builds the seasonal menu</dd>', false);
+    }
 
-        // The very next public request carries the new colour, with no rebuild
-        // and no cache clear -- the ContentObserver flush is what makes this so.
-        $this->get(route('home', ['locale' => 'ar']))
-            ->assertSee('--brand-primary: #3B82F6', false)
-            ->assertDontSee('--brand-primary: #C8A24C', false);
+    #[Test]
+    public function describing_a_skill_publishes_it(): void
+    {
+        $this->actingAs($this->admin);
+
+        $skill = Skill::create(['key' => 'butchery', 'name_ar' => 'تقطيع اللحوم', 'name_en' => 'Butchery', 'category' => 'culinary', 'level' => 4]);
+        $this->get(route('home', ['locale' => 'en']))->assertDontSeeText('Butchery');
+
+        Livewire::test(EditSkill::class, ['record' => $skill->getKey()])
+            ->fillForm(['description_en' => 'Breaks down whole cuts.', 'description_ar' => 'يقطّع الذبائح.'])
+            ->call('save')
+            ->assertHasNoFormErrors();
+
+        $this->get(route('home', ['locale' => 'en']))->assertSeeText('Butchery')->assertSeeText('Breaks down whole cuts.');
     }
 
     #[Test]
@@ -164,49 +165,12 @@ final class AdminPanelTest extends TestCase
     {
         $this->actingAs($this->admin);
 
-        Livewire::test(\App\Filament\Pages\Settings\IdentitySettings::class)
-            ->fillForm(['tagline_en' => 'A brand new tagline'])
+        Livewire::test(\App\Filament\Pages\Settings\HomeSettings::class)
+            ->fillForm(['hero_lead_en' => 'A brand new opening line'])
             ->call('save')
             ->assertHasNoFormErrors();
 
-        $this->get(route('home', ['locale' => 'en']))->assertSee('A brand new tagline');
-    }
-
-    #[Test]
-    public function a_contact_submission_lands_in_the_inbox(): void
-    {
-        $this->post(route('contact.store', ['locale' => 'ar']), [
-            'name'    => 'Restaurant Owner',
-            'email'   => 'owner@example.com',
-            'message' => 'We would like to discuss an executive chef role in Riyadh.',
-        ])->assertRedirect(route('contact', ['locale' => 'ar']));
-
-        $this->assertDatabaseHas('contact_messages', [
-            'email'  => 'owner@example.com',
-            'locale' => 'ar',
-        ]);
-
-        // It is unread, so the sidebar badge shows it.
-        $this->assertSame('1', \App\Filament\Resources\ContactMessages\ContactMessageResource::getNavigationBadge());
-
-        // And it is visible in the Inbox.
-        $this->actingAs($this->admin)
-            ->get('/admin/contact-messages')
-            ->assertOk()
-            ->assertSee('Restaurant Owner');
-    }
-
-    #[Test]
-    public function the_honeypot_rejects_a_bot_submission(): void
-    {
-        $this->post(route('contact.store', ['locale' => 'en']), [
-            'name'    => 'Spam Bot',
-            'email'   => 'bot@example.com',
-            'message' => 'Buy cheap watches at this totally legitimate website.',
-            'company' => 'filled in by a bot',
-        ])->assertSessionHasErrors();
-
-        $this->assertDatabaseCount('contact_messages', 0);
+        $this->get(route('home', ['locale' => 'en']))->assertSee('A brand new opening line');
     }
 
     #[Test]

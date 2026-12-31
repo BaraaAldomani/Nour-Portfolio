@@ -30,7 +30,7 @@ class SeoSettings extends SettingsPage
     {
         return [
             BilingualFields::text('title', 'Site title', required: false)
-                ->description('Used verbatim on the home page; inner pages append the name.'),
+                ->description('Shown in the browser tab and in search results.'),
 
             BilingualFields::textarea('description', 'Meta description', rows: 3)
                 ->description('Aim for 150–160 characters.'),

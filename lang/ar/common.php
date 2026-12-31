@@ -3,19 +3,8 @@
 declare(strict_types=1);
 
 return [
-    'present'      => 'حتى الآن',
-    'read_more'    => 'اقرأ المزيد',
-    'view_all'     => 'عرض الكل',
-    'back_to_top'  => 'العودة إلى الأعلى',
-    'scroll'       => 'مرِّر',
-    'rights'       => 'جميع الحقوق محفوظة.',
-    'built_note'   => 'الرياض، المملكة العربية السعودية',
-    'dish_alt'     => ':title — من إعداد نور الدين الدوماني',
-    'portrait_alt' => 'صورة نور الدين الدوماني، شيف تنفيذي',
-    'logo_alt'     => 'شعار نور الدين الدوماني',
-    'step'         => 'الخطوة :number',
-    'hero_watermark' => 'شيف',
-    'category'     => 'التصنيف',
-    'all'          => 'الكل',
-    'filter_by'    => 'تصفية الأطباق حسب التصنيف',
+    'present'          => 'حتى الآن',
+    'portrait_alt'     => 'الشيف نور الدين الدوماني بزي الطهاة',
+    'degree'           => ':credential في :field',
+    'institution_line' => ':institution، بتقدير :grade.',
 ];

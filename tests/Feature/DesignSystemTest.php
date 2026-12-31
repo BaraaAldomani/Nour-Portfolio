@@ -42,33 +42,7 @@ final class DesignSystemTest extends TestCase
         $this->assertSame(
             [],
             $offenders,
-            'Colours belong in tokens.css. Found raw hex in: '.json_encode($offenders),
-        );
-    }
-
-    #[Test]
-    public function blade_templates_use_no_off_brand_colour_utilities(): void
-    {
-        // The stock palette is wiped in app.css, so these would render as
-        // nothing at all rather than as the wrong colour -- which is worse,
-        // because it looks like a layout bug instead of a colour one.
-        $stock = 'red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|'
-            .'violet|purple|fuchsia|pink|rose|slate|gray|grey|zinc|stone';
-
-        $offenders = [];
-
-        foreach ($this->bladeFiles() as $name => $contents) {
-            $pattern = '/\b(?:bg|text|border|from|to|via|fill|stroke|ring|shadow|divide)-(?:'.$stock.')(?:-\d{2,3})?\b/';
-
-            if (preg_match_all($pattern, $contents, $matches)) {
-                $offenders[$name] = array_unique($matches[0]);
-            }
-        }
-
-        $this->assertSame(
-            [],
-            $offenders,
-            'Use semantic utilities (bg-surface, text-ink, ...). Found: '.json_encode($offenders),
+            'Colours belong in app.css. Found raw hex in: '.json_encode($offenders),
         );
     }
 
@@ -115,32 +89,6 @@ final class DesignSystemTest extends TestCase
     }
 
     #[Test]
-    public function tokens_expose_exactly_three_editable_brand_colours(): void
-    {
-        $tokens = file_get_contents(resource_path('css/tokens.css'));
-
-        preg_match_all('/^\s*--brand-[a-z-]+:/m', $tokens, $matches);
-
-        $this->assertCount(
-            3,
-            $matches[0],
-            'tokens.css must expose exactly three brand colours; everything else derives from them.',
-        );
-    }
-
-    #[Test]
-    public function the_stock_tailwind_palette_is_wiped(): void
-    {
-        $css = file_get_contents(resource_path('css/app.css'));
-
-        $this->assertStringContainsString(
-            '--color-*: initial;',
-            $css,
-            'app.css must wipe the stock palette so off-brand utilities cannot be used.',
-        );
-    }
-
-    #[Test]
     public function reduced_motion_is_honoured(): void
     {
         $css = file_get_contents(resource_path('css/app.css'));
@@ -151,13 +99,25 @@ final class DesignSystemTest extends TestCase
     }
 
     #[Test]
-    public function reveal_states_are_scoped_to_the_js_class(): void
+    public function reveal_states_are_scoped_to_the_fx_class(): void
     {
-        // If a reveal rule were not scoped to html.js, content would be stuck
+        // If a hidden state were not scoped to html.fx, content would be stuck
         // at opacity 0 for anyone without JavaScript, and for crawlers.
         $css = file_get_contents(resource_path('css/app.css'));
 
-        $this->assertMatchesRegularExpression('/\.js \.reveal\b/', $css);
-        $this->assertDoesNotMatchRegularExpression('/^\s*\.reveal\s*\{/m', $css);
+        $this->assertStringContainsString('.fx [data-rise]{opacity:0', $css);
+        $this->assertDoesNotMatchRegularExpression('/(^|[}\s,])\[data-rise\]\{/', str_replace('.fx [data-rise]', '', $css));
+    }
+
+    #[Test]
+    public function styles_use_logical_properties_not_physical_sides(): void
+    {
+        $css = file_get_contents(resource_path('css/app.css'));
+
+        $this->assertDoesNotMatchRegularExpression(
+            '/[;{\s](?:left|right|(?:margin|padding|border)-(?:left|right))\s*:/',
+            $css,
+            'The page is served in both directions, so sides must be logical.',
+        );
     }
 }

@@ -27,7 +27,7 @@ final class VerifyInventory extends Command
         'services'        => 6,
         'experiences'     => 3,
         'education_items' => 2,
-        'skills'          => 14,
+        'skills'          => 6,
         'metrics'         => 4,
         'process_steps'   => 4,
     ];
