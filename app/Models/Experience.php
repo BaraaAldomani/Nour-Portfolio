@@ -51,27 +51,38 @@ final class Experience extends Model
     }
 
     /**
-     * "2024 — Present" / "٢٠٢٤ — حتى الآن", formatted for the active locale.
+     * Highlights as term/text pairs. In the dashboard each one is written as
+     * "Team: leads and trains the kitchen team"; without a colon the whole line
+     * is the text and the term is empty.
+     *
+     * @return array<int, array{term: string, text: string}>
+     */
+    public function duties(): array
+    {
+        return array_map(static function (string $line): array {
+            $parts = explode(':', $line, 2);
+
+            return count($parts) === 2
+                ? ['term' => trim($parts[0]), 'text' => trim($parts[1])]
+                : ['term' => '', 'text' => trim($line)];
+        }, $this->highlights());
+    }
+
+    /**
+     * "May 2026 – Present" / "مايو 2026 – حتى الآن", in the active locale.
      */
     public function period(): string
     {
-        $start = $this->formatMonth($this->start_date);
-
         $end = $this->is_current || $this->end_date === null
             ? __('common.present')
             : $this->formatMonth($this->end_date);
 
-        return "{$start} — {$end}";
+        return $this->formatMonth($this->start_date).' – '.$end;
     }
 
     private function formatMonth(?Carbon $date): string
     {
-        if ($date === null) {
-            return '';
-        }
-
-        // Both locales use Western digits here so the timeline stays scannable
-        // against the Latin company names beside it.
-        return $date->format('m/Y');
+        // "F Y" keeps Western digits in both languages.
+        return $date?->locale(app()->getLocale())->translatedFormat('F Y') ?? '';
     }
 }

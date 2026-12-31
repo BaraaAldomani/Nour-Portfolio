@@ -74,8 +74,8 @@ final class SettingsDefaults
         return [
             'name_ar'     => 'نور الدين الدوماني',
             'name_en'     => 'Nour Aldeen Aldomani',
-            'role_ar'     => 'شيف تنفيذي',
-            'role_en'     => 'Executive Chef',
+            'role_ar'     => 'رئيس طهاة',
+            'role_en'     => 'Head Chef',
             'initials'    => 'N',
             'tagline_ar'  => 'إتقانٌ في كل طبق',
             'tagline_en'  => 'Precision on every plate',
@@ -135,52 +135,27 @@ final class SettingsDefaults
     public static function home(): array
     {
         return [
-            'hero_eyebrow_ar' => 'شيف تنفيذي · الرياض',
-            'hero_eyebrow_en' => 'Executive Chef · Riyadh',
-            'hero_lead_ar'    => 'شيفٌ تنفيذي متخصّص في المطبخين الساخن والبارد. أبني قوائم تحافظ على مستواها في أكثر الليالي ازدحاماً، وأقود فرقاً تعمل بهدوءٍ تحت الضغط.',
-            'hero_lead_en'    => 'An executive chef specialising in hot and cold kitchens. I build menus that hold their standard on the busiest night of the week, and lead teams that stay calm under pressure.',
-            'hero_cta_ar'     => 'شاهد الأطباق',
-            'hero_cta_en'     => 'See the dishes',
-            'hero_cta_alt_ar' => 'تواصل معي',
-            'hero_cta_alt_en' => 'Get in touch',
-
-            'intro_eyebrow_ar' => 'المبدأ',
-            'intro_eyebrow_en' => 'The principle',
-            'intro_title_ar'   => 'الطبق الأخير في الليلة يجب أن يشبه الأول',
-            'intro_title_en'   => 'The last plate of the night should look like the first',
-            'intro_body_ar'    => 'التميّز في المطبخ ليس لحظةَ إلهام، بل نظامٌ يُكرَّر. وصفاتٌ موزونة، محطّاتٌ مُجهّزة، فريقٌ مدرَّب، ومعايير سلامةٍ لا تُناقَش. هذا ما يجعل الجودة قابلةً للتكرار بدل أن تكون صدفة.',
-            'intro_body_en'    => 'Excellence in a kitchen is not a moment of inspiration — it is a system you can repeat. Weighed recipes, prepped stations, a trained team, and food-safety standards that are never up for debate. That is what makes quality repeatable instead of accidental.',
-
-            'services_eyebrow_ar' => 'الخدمات',
-            'services_eyebrow_en' => 'Services',
-            'services_title_ar'   => 'ما أقدّمه للمطبخ',
-            'services_title_en'   => 'What I bring to a kitchen',
-
-            'portfolio_eyebrow_ar' => 'المعرض',
-            'portfolio_eyebrow_en' => 'Portfolio',
-            'portfolio_title_ar'   => 'مختاراتٌ من الأطباق',
-            'portfolio_title_en'   => 'Selected dishes',
-            'portfolio_cta_ar'     => 'المعرض كاملاً',
-            'portfolio_cta_en'     => 'View the full portfolio',
-
-            'process_eyebrow_ar' => 'الطريقة',
-            'process_eyebrow_en' => 'Method',
-            'process_title_ar'   => 'كيف أبني مطبخاً',
-            'process_title_en'   => 'How I build a kitchen',
-
-            'experience_eyebrow_ar' => 'المسيرة',
-            'experience_eyebrow_en' => 'Experience',
-            'experience_title_ar'   => 'أين عملت',
-            'experience_title_en'   => 'Where I have worked',
-            'experience_cta_ar'     => 'المسيرة كاملة',
-            'experience_cta_en'     => 'Full history',
-
-            'cta_title_ar' => 'تبحث عن شيفٍ لمطبخك؟',
-            'cta_title_en' => 'Looking for a chef for your kitchen?',
-            'cta_body_ar'  => 'مفتوحٌ لفرصٍ بدوامٍ كامل، واستشاراتِ قوائم، وافتتاحاتٍ جديدة في الرياض.',
-            'cta_body_en'  => 'Open to full-time roles, menu consulting, and new openings in Riyadh.',
-            'cta_button_ar' => 'ابدأ محادثة',
-            'cta_button_en' => 'Start a conversation',
+            'hero_eyebrow_ar'   => 'رئيس طهاة في الرياض',
+            'hero_eyebrow_en'   => 'Head Chef in Riyadh',
+            'hero_lead_ar'      => 'عمل في فندق شيراتون ومطعم لوسين، ويقود اليوم مطبخ مطعم مضياف.',
+            'hero_lead_en'      => 'Formerly at Sheraton and Lusin, now leading the kitchen at Medhyaf.',
+            'hero_cta_ar'       => 'شاهد الخبرة',
+            'hero_cta_en'       => 'View experience',
+            'hero_cta_alt_ar'   => 'تواصل معه',
+            'hero_cta_alt_en'   => 'Contact him',
+            'progress_number'   => '22',
+            'progress_unit_ar'  => 'شهرًا',
+            'progress_unit_en'  => 'months',
+            'progress_title_ar' => 'من شيف في شيراتون إلى رئيس الطهاة في مضياف',
+            'progress_title_en' => 'From chef at Sheraton to head chef at Medhyaf',
+            'progress_body_ar'  => 'بدأ في أقسام المطبخ الفندقي في يوليو 2024، واستلم قيادة مطبخ كامل في مايو 2026.',
+            'progress_body_en'  => 'He started in the sections of a hotel kitchen in July 2024 and took charge of a full kitchen in May 2026.',
+            'cta_title_ar'      => 'تبحث عن شيف لمطبخك؟',
+            'cta_title_en'      => 'Looking for a chef for your kitchen?',
+            'cta_body_ar'       => 'راسل نور الدين مباشرة، أو حمّل سيرته الذاتية.',
+            'cta_body_en'       => 'Message him directly, or download his CV.',
+            'cta_button_ar'     => 'راسله على واتساب',
+            'cta_button_en'     => 'Message him on WhatsApp',
         ];
     }
 
@@ -190,24 +165,14 @@ final class SettingsDefaults
     public static function about(): array
     {
         return [
-            'story_title_ar' => 'من أين بدأت',
-            'story_title_en' => 'Where it started',
-            'story_body_ar'  => "درست إدارة الفنادق في كلية السياحة بجامعة دمشق، ودرست الطهي والحلويات في مركز جلجامش. لكن التعلّم الحقيقي بدأ في مطبخ فندق شيراتون، حيث مررت على كل أقسام المطبخ: التحضير، والطهي، والتقديم، ومعايير الصحة.\n\nمن هناك انتقلت إلى مطعم لوسين مسؤولاً عن ضبط الجودة والعمليات اليومية، ثم إلى مطعم مضياف شيفاً تنفيذياً أقود المطبخ بالكامل.",
-            'story_body_en'  => "I studied Hotel Management at the Faculty of Tourism, Damascus University, and trained in culinary arts and pastry at Gilgamesh Center. But the real education began in the kitchen at Sheraton Hotel, where I rotated through every section: preparation, cooking, service, and health standards.\n\nFrom there I moved to Lusin Restaurant as control chef, owning quality and daily operations, and then to Medhyaf Restaurant as executive chef, running the kitchen end to end.",
-
-            'philosophy_title_ar' => 'كيف أدير مطبخاً',
-            'philosophy_title_en' => 'How I run a kitchen',
-            'philosophy_body_ar'  => 'المطبخ الهادئ ليس مطبخاً بطيئاً — بل مطبخٌ مُجهَّز. التحضير الجيّد قبل الخدمة يعني أن الضغط لا يتحوّل إلى فوضى. أدرّب فريقي على المعايير لا على الأوامر، حتى يعرف كلٌّ منهم لماذا يفعل ما يفعل، فيصمد المستوى حتى في أصعب الليالي.',
-            'philosophy_body_en'  => 'A calm kitchen is not a slow kitchen — it is a prepared one. Good mise en place before service means pressure never turns into chaos. I train my team on standards rather than orders, so each person knows why they do what they do, and the level holds even on the hardest nights.',
-
             'skills_title_ar'    => 'المهارات',
             'skills_title_en'    => 'Skills',
-            'education_title_ar' => 'التعليم والشهادات',
-            'education_title_en' => 'Education & credentials',
+            'education_title_ar' => 'التعليم واللغات',
+            'education_title_en' => 'Education and languages',
             'languages_title_ar' => 'اللغات',
             'languages_title_en' => 'Languages',
-            'languages_body_ar'  => 'العربية: اللغة الأم · الإنجليزية: مستوى متوسط',
-            'languages_body_en'  => 'Arabic: native · English: intermediate',
+            'languages_body_ar'  => 'العربية لغته الأم، والإنجليزية بمستوى متقدم (C1).',
+            'languages_body_en'  => 'Arabic is his native language. His English is advanced (C1).',
         ];
     }
 
@@ -234,19 +199,6 @@ final class SettingsDefaults
             'email'    => 'nour963dom@gmail.com',
             'phone'    => '+966504325762',
             'whatsapp' => '966504325762',
-            'city_ar'  => 'الرياض، المملكة العربية السعودية',
-            'city_en'  => 'Riyadh, Saudi Arabia',
-
-            'availability_ar' => 'متاح لفرصٍ جديدة',
-            'availability_en' => 'Available for new roles',
-
-            'form_title_ar' => 'أرسل رسالة',
-            'form_title_en' => 'Send a message',
-            'form_note_ar'  => 'أرد عادةً خلال يومَي عمل.',
-            'form_note_en'  => 'I usually reply within two working days.',
-
-            'success_ar' => 'وصلت رسالتك. شكراً لتواصلك — سأرد قريباً.',
-            'success_en' => 'Your message arrived. Thank you for reaching out — I will reply shortly.',
         ];
     }
 
@@ -256,12 +208,12 @@ final class SettingsDefaults
     public static function seo(): array
     {
         return [
-            'title_ar'       => 'نور الدين الدوماني — شيف تنفيذي في الرياض',
-            'title_en'       => 'Nour Aldeen Aldomani — Executive Chef in Riyadh',
-            'description_ar' => 'شيفٌ تنفيذي في الرياض متخصّص في المطبخين الساخن والبارد، وبناء القوائم، وضبط التكلفة، ومعايير سلامة الغذاء HACCP وGMP.',
-            'description_en' => 'Executive chef in Riyadh specialising in hot and cold kitchens, menu development, cost control, and HACCP/GMP food-safety standards.',
-            'keywords_ar'    => 'شيف الرياض, شيف تنفيذي, طاهي محترف, تطوير قوائم, سلامة الغذاء',
-            'keywords_en'    => 'chef riyadh, executive chef, professional cook, menu development, food safety, HACCP',
+            'title_ar'       => 'نور الدين الدوماني، رئيس طهاة في الرياض',
+            'title_en'       => 'Nour Aldeen Aldomani, Head Chef in Riyadh',
+            'description_ar' => 'رئيس طهاة في الرياض يقود مطبخ مطعم مضياف. خبرته في لوسين وشيراتون، ومهاراته في القوائم والتكلفة والفريق وسلامة الغذاء، وسيرته الذاتية.',
+            'description_en' => 'Head chef in Riyadh, leading the kitchen at Medhyaf after Lusin and Sheraton. Menus, food cost, team leadership and food safety. CV in Arabic and English.',
+            'keywords_ar'    => 'شيف الرياض, رئيس طهاة, سو شيف, تطوير قوائم الطعام, تكلفة الطعام, سلامة الغذاء',
+            'keywords_en'    => 'chef riyadh, head chef, sous chef, menu development, food cost, food safety, HACCP',
             'same_as'        => "https://pin.it/1qkc5weJE",
         ];
     }

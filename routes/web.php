@@ -2,7 +2,6 @@
 
 declare(strict_types=1);
 
-use App\Http\Controllers\ContactController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\SitemapController;
 use App\Http\Middleware\SetLocale;
@@ -22,13 +21,10 @@ Route::prefix('{locale}')
     ->middleware(SetLocale::class)
     ->group(function (): void {
         Route::get('/', [PageController::class, 'home'])->name('home');
-        Route::get('about', [PageController::class, 'about'])->name('about');
-        Route::get('portfolio', [PageController::class, 'portfolio'])->name('portfolio');
-        Route::get('experience', [PageController::class, 'experience'])->name('experience');
-        Route::get('services', [PageController::class, 'services'])->name('services');
 
-        Route::get('contact', [ContactController::class, 'show'])->name('contact');
-        Route::post('contact', [ContactController::class, 'store'])
-            ->middleware('throttle:6,1')
-            ->name('contact.store');
+        // The pages of the previous site, sent to the section that replaced them
+        // so old links and search results keep working.
+        Route::get('{page}', [PageController::class, 'retired'])
+            ->whereIn('page', array_keys(PageController::RETIRED))
+            ->name('retired');
     });

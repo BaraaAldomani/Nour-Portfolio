@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Filament\Pages\Settings;
 
-use App\Filament\Support\BilingualFields;
 use BackedEnum;
 use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Components\Section;
@@ -48,12 +47,6 @@ class ContactSettings extends SettingsPage
                         ->maxLength(32)
                         ->helperText('Digits only, no “+”.'),
                 ]),
-
-            BilingualFields::text('city', 'City', required: false),
-            BilingualFields::text('availability', 'Availability badge', required: false),
-            BilingualFields::text('form_title', 'Form heading', required: false),
-            BilingualFields::textarea('form_note', 'Form note', rows: 2),
-            BilingualFields::textarea('success', 'Success message', rows: 2),
         ];
     }
 }

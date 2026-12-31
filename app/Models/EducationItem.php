@@ -33,8 +33,24 @@ final class EducationItem extends Model
         ];
     }
 
-    public function completedLabel(): string
+    /**
+     * "B.Sc. in Hotel Management" / "بكالوريوس في إدارة الفنادق".
+     */
+    public function title(): string
     {
-        return $this->completed_on?->format('m/Y') ?? '';
+        $field = $this->localized('field');
+
+        return $field === ''
+            ? $this->localized('credential')
+            : __('common.degree', ['credential' => $this->localized('credential'), 'field' => $field]);
+    }
+
+    public function institutionLine(): string
+    {
+        $grade = $this->localized('grade');
+
+        return $grade === ''
+            ? $this->localized('institution')
+            : __('common.institution_line', ['institution' => $this->localized('institution'), 'grade' => $grade]);
     }
 }

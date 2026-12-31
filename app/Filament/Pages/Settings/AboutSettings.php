@@ -17,7 +17,7 @@ class AboutSettings extends SettingsPage
 
     protected static ?int $navigationSort = 5;
 
-    protected static ?string $title = 'About page';
+    protected static ?string $title = 'Skills and education';
 
     public static function group(): string
     {
@@ -27,13 +27,6 @@ class AboutSettings extends SettingsPage
     public function formSchema(): array
     {
         return [
-            BilingualFields::text('story_title', 'Story title', required: false),
-            BilingualFields::textarea('story_body', 'Story', rows: 8)
-                ->description('Leave a blank line between paragraphs.'),
-
-            BilingualFields::text('philosophy_title', 'Philosophy title', required: false),
-            BilingualFields::textarea('philosophy_body', 'Philosophy', rows: 5),
-
             BilingualFields::text('skills_title', 'Skills heading', required: false),
             BilingualFields::text('education_title', 'Education heading', required: false),
             BilingualFields::text('languages_title', 'Languages heading', required: false),

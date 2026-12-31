@@ -7,18 +7,16 @@ declare(strict_types=1);
 */
 
 return [
-    'home'       => 'Home',
-    'about'      => 'About',
-    'portfolio'  => 'Portfolio',
-    'experience' => 'Experience',
-    'services'   => 'Services',
-    'contact'    => 'Contact',
+    'work'   => 'Experience',
+    'skills' => 'Skills',
+    'talk'   => 'Contact',
 
-    'menu'        => 'Menu',
-    'open_menu'   => 'Open the navigation menu',
-    'close_menu'  => 'Close the navigation menu',
-    'skip'        => 'Skip to main content',
-    'switch_lang' => 'Switch language to Arabic',
-    'lang_short'  => 'AR',
-    'brand_home'  => 'Nour Aldeen Aldomani — home',
+    'cv'    => 'Download CV',
+    'cv_short' => 'CV',
+    'cv_ar' => 'CV in Arabic',
+    'cv_en' => 'CV in English',
+
+    'menu'           => 'Page sections',
+    'skip'           => 'Skip to main content',
+    'other_language' => 'العربية',
 ];

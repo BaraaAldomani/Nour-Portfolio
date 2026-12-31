@@ -17,9 +17,22 @@ return [
 
     'images' => [
         'portrait' => 'images/portrait.png',
-        'og'       => 'images/dishes/beef-wellington.jpeg',
-        'fallback' => 'images/dishes/beef-wellington.jpeg',
+        'og'       => 'images/og.jpg',
+        'fallback' => 'images/og.jpg',
     ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Downloads and browser chrome
+    |--------------------------------------------------------------------------
+    */
+
+    'cv' => [
+        'ar' => 'cv/Nour_Eddin_Aldomani_CV_AR.pdf',
+        'en' => 'cv/Nour_Eddin_Aldomani_CV_EN.pdf',
+    ],
+
+    'theme_color' => '#0d0f10',
 
     /*
     |--------------------------------------------------------------------------

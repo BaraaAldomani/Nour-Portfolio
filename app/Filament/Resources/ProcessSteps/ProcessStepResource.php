@@ -21,6 +21,9 @@ class ProcessStepResource extends Resource
 {
     protected static ?string $model = ProcessStep::class;
 
+    // Nothing on the public page reads this any more. The data is kept, off the menu.
+    protected static bool $shouldRegisterNavigation = false;
+
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedListBullet;
 
     protected static string|UnitEnum|null $navigationGroup = 'Content';

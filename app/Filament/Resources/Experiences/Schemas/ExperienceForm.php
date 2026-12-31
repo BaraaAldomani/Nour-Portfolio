@@ -46,7 +46,7 @@ class ExperienceForm
                 BilingualFields::text('role', 'Role'),
                 BilingualFields::text('location', 'Location', required: false),
                 BilingualFields::textarea('summary', 'Summary', rows: 2),
-                BilingualFields::list('highlights', 'Responsibilities', 'One per entry. Press Enter after each.'),
+                BilingualFields::list('highlights', 'Responsibilities', 'One per entry, written as “Team: leads and trains the kitchen team”. Press Enter after each.'),
             ]);
     }
 }

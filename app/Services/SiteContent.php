@@ -184,6 +184,17 @@ final class SiteContent
         return $this->remember('skills', static fn () => Skill::query()->ordered()->get());
     }
 
+    /**
+     * The skills the public page lists: only those that say what he does with
+     * them. A skill without a description stays in the dashboard, unpublished.
+     *
+     * @return Collection<int, Skill>
+     */
+    public function describedSkills(): Collection
+    {
+        return $this->skills()->filter(static fn (Skill $skill): bool => $skill->localized('description') !== '');
+    }
+
     /** @return Collection<int, Metric> */
     public function metrics(): Collection
     {

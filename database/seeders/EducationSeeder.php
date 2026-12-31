@@ -14,14 +14,14 @@ final class EducationSeeder extends Seeder
         $items = [
             [
                 'key'            => 'damascus-hotel-management',
-                'institution_ar' => 'جامعة دمشق — كلية السياحة',
-                'institution_en' => 'Damascus University — Faculty of Tourism',
+                'institution_ar' => 'جامعة دمشق، كلية السياحة',
+                'institution_en' => 'Damascus University, Faculty of Tourism',
                 'credential_ar'  => 'بكالوريوس',
                 'credential_en'  => 'B.Sc.',
                 'field_ar'       => 'إدارة الفنادق',
                 'field_en'       => 'Hotel Management',
-                'grade_ar'       => 'جيّد',
-                'grade_en'       => 'Good',
+                'grade_ar'       => 'جيد جدًا',
+                'grade_en'       => 'Very Good',
                 'completed_on'   => '2025-09-01',
             ],
             [
@@ -31,9 +31,9 @@ final class EducationSeeder extends Seeder
                 'credential_ar'  => 'دبلوم',
                 'credential_en'  => 'Diploma',
                 'field_ar'       => 'فنون الطهي والحلويات',
-                'field_en'       => 'Culinary Arts & Pastry',
-                'grade_ar'       => 'جيّد',
-                'grade_en'       => 'Good',
+                'field_en'       => 'Culinary Arts and Pastry',
+                'grade_ar'       => 'ممتاز',
+                'grade_en'       => 'Excellent',
                 'completed_on'   => '2025-07-01',
             ],
         ];
